@@ -12,6 +12,8 @@
 #include "./text_analyzer/text_analyzer.h"
 #include "./array_modifier/array_modifier.h"
 #include "./dynamic_array_manager/dynamic_array_manager.h"
+#include "./primary_founder/primary_founder.h"
+
 
 void setup_console() {
     SetConsoleOutputCP(CP_UTF8);
@@ -39,6 +41,8 @@ int main() {
     printf("4. аналізатор тексту\n");
     printf("5. змінювач списків\n");
     printf("6. менеджер динамічних списків\n");
+    printf("7. Пошук простого числа\n");
+
     printf("Ваш вибір: ");
 
     if (scanf("%d", &choice) != 1) {
@@ -70,6 +74,10 @@ int main() {
 
             case 6:
                 status = dynamic_array_manager();
+                break;
+
+            case 7:
+                status = primary_founder();
                 break;
 
             default:

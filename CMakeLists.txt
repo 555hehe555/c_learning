@@ -19,4 +19,6 @@ add_executable(c_learning
         array_modifier/array_modifier.c
         array_modifier/array_modifier.h
         dynamic_array_manager/dynamic_array_manager.c
-        dynamic_array_manager/dynamic_array_manager.h)
+        dynamic_array_manager/dynamic_array_manager.h
+        primary_founder/primary_founder.c
+        primary_founder/primary_founder.h)
