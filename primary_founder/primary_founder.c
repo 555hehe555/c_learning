@@ -30,7 +30,6 @@ int add_capacity(struct arr_t *arr) {
     );
 
     if (temp == NULL) {
-        free(arr);
         return 1;
     }
     arr->arr = temp;
@@ -41,14 +40,35 @@ int add_capacity(struct arr_t *arr) {
 
 struct found_return_t bad_found(struct arr_t *arr, int to) {
     struct found_return_t out;
-    for (int i=0; i<to; i++) {
-        for (int j=0; j<to; i++) {
-            if (out.arr->capacity == out.arr->size) {add_capacity(out.arr);}
-            if ((to/j))
+    out.arr = arr;
+    out.status = 0;
+
+    for (int i=2; i<to; i++) {
+        int it_primary = 1;
+        for (int j=2; j<i; j++) {
+            if (out.arr->capacity == out.arr->size) {
+                int add_capacity_status = add_capacity(out.arr);
+                if (add_capacity_status == 1) {
+                    out.status = 1;
+                    return out;
+                }
+            }
+            if ((i%j) == 0) {
+                it_primary = 0;
+                break;
+            }
+        }
+
+        if (it_primary == 1) {
+            out.arr->arr[out.arr->size] = i;
+            out.arr->size++;
         }
     }
+
+    return out;
 }
 
+struct found_return_t optimized_found();
 
 
 int primary_founder_ui() {
@@ -70,13 +90,18 @@ int primary_founder_ui() {
 
     clock_t start_bad = clock();
 
-    /* твій алгоритм */
+    struct found_return_t bad_found_return = bad_found(&arr_primary, to);
+    if (bad_found_return.status == 1) {
+        free(arr_primary.arr);
+        return 1;
+    }
 
     clock_t end_bad = clock();
 
-    double elapsed = (double)(end - start) / CLOCKS_PER_SEC;
+    double elapsed_bad = (double)(end_bad - start_bad) / CLOCKS_PER_SEC;
 
-    printf("Execution time: %.6f seconds\n", elapsed);
+    printf("Execution_bad time: %.9f seconds, in arr %d elements\n", elapsed_bad, arr_primary.size);
+    print_int_arr(arr_primary.arr, arr_primary.size);
 
     return 0;
 }

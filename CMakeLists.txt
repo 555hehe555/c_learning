@@ -21,4 +21,5 @@ add_executable(c_learning
         dynamic_array_manager/dynamic_array_manager.c
         dynamic_array_manager/dynamic_array_manager.h
         primary_founder/primary_founder.c
-        primary_founder/primary_founder.h)
+        primary_founder/primary_founder.h
+        own_tools/print_int_arr.c)

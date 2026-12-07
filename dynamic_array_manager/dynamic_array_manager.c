@@ -143,7 +143,7 @@ int dynamic_array_manager_ui() {
 
         switch (choose) {
             case 1:
-                print_numbers(data->numbers, data->size);
+                print_int_arr(data->numbers, data->size);
                 break;
             case 2:
                 printf("сума чисел: %d", calculate_sum(data->numbers, data->size));

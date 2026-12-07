@@ -20,4 +20,6 @@ struct InputStrStruct {
 
 struct InputStrStruct input_str(const char *text);
 
+int print_int_arr();
+
 #endif //C_LEARNING_OWN_TOOLS_H
